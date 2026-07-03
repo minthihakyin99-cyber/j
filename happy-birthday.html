@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Birthday Link</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 62, 169, .45), transparent 18rem),
+        radial-gradient(circle at 82% 14%, rgba(255, 132, 205, .35), transparent 16rem),
+        linear-gradient(180deg, #180016, #07070d 58%, #05050a);
+      color: white;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .preview {
+      position: relative;
+      width: min(100%, 430px);
+      overflow: hidden;
+      border-radius: 18px;
+      background: #05050b;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, .48);
+      aspect-ratio: 576 / 535;
+    }
+
+    .preview img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      user-select: none;
+    }
+
+    .paused {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, .48);
+      color: rgba(255, 255, 255, .82);
+      font-size: 11px;
+      opacity: 0;
+      transition: opacity .2s ease;
+      pointer-events: none;
+    }
+
+    .preview.is-paused .paused {
+      opacity: 1;
+    }
+
+    @media (max-width: 380px) {
+      body { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="preview" id="player" aria-label="Birthday preview animation">
+    <img id="frame" src="link_preview_frames/play_0000.png" alt="Birthday preview animation">
+    <div class="paused">Paused</div>
+  </main>
+
+  <script>
+    const totalFrames = 93;
+    const frameDelay = 250;
+    const frame = document.getElementById("frame");
+    const player = document.getElementById("player");
+    const sources = Array.from({ length: totalFrames }, (_, i) => (
+      `link_preview_frames/play_${String(i).padStart(4, "0")}.png`
+    ));
+
+    let index = 0;
+    let paused = false;
+
+    sources.forEach((src) => {
+      const image = new Image();
+      image.src = src;
+    });
+
+    function nextFrame() {
+      index = (index + 1) % totalFrames;
+      frame.src = sources[index];
+    }
+
+    setInterval(() => {
+      if (!paused) nextFrame();
+    }, frameDelay);
+
+    player.addEventListener("click", () => {
+      paused = !paused;
+      player.classList.toggle("is-paused", paused);
+    });
+  </script>
+</body>
+</html>
